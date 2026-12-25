@@ -1,0 +1,6 @@
+# 問題データは公開しない
+questions.json
+round*.json
+app_private/
+data/
+*.xlsx

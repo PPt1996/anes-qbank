@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>麻酔科専門医 過去問</title>
+<meta name="claude:search" content="スマートフォンで過去問を一問ずつ解く演習アプリ。回と区分を選んで出題し、解答後に正解と解説を表示する。間違えた問題は間隔をあけて復習に出し、ブックマークもできる。白地に黒の文字、灰色の帯と黄色のボタンの落ち着いた画面。">
+<meta name="theme-color" content="#1a1a19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="過去問">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--sub:light-dark(#5c5c58,#a8a8a3);--plane:light-dark(#d8d8d4,#2a2a28);--line:light-dark(#c4c4bf,#3b3b38);--acc:#ffe600;--ok:light-dark(#0a7a3d,#4fd18b);--ng:light-dark(#c4261d,#ff7a70);--okbg:light-dark(#e3f5ea,#163524);--ngbg:light-dark(#fbe4e2,#3c1b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hanken Grotesk","Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:12px}
+header b{font-size:17px;font-weight:700;flex:1}
+main{max-width:720px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:34px;line-height:1.1;margin:0 0 6px;font-weight:700}
+h2{font-size:18px;margin:28px 0 10px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;border:1px solid var(--ink);background:var(--bg);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+button:disabled{opacity:.4}
+.main{background:var(--acc);color:#111;border-color:#111;font-weight:700;width:100%;font-size:18px;min-height:56px}
+.ghost{border-color:var(--line)}
+.plane{background:var(--plane);margin:0 -16px;padding:24px 16px}
+.sub{color:var(--sub);font-size:14px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.figs div{font-size:13px;color:var(--sub)}.figs strong{display:block;font-size:28px;line-height:1.1;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-color:var(--line);min-width:56px}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.row>button{flex:1}
+label.opt{display:flex;align-items:center;gap:10px;min-height:44px}
+label.opt input{width:22px;height:22px}
+select{min-height:44px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 10px}
+.bar{height:8px;background:var(--plane);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.rounds div.r{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6em;gap:10px;align-items:center;padding:6px 0;font-size:14px}
+.qhead{display:flex;align-items:center;gap:10px;margin:14px 0 6px}
+.qhead .id{font-weight:700;font-size:20px}
+.qhead .sp{flex:1}
+.topic{color:var(--sub);font-size:14px;margin-bottom:10px}
+.case{background:var(--plane);border-radius:6px;padding:12px 14px;margin:10px 0;white-space:pre-wrap}
+.case summary{cursor:pointer;font-weight:700;min-height:28px}
+.stem{font-size:17px;white-space:pre-wrap;margin:12px 0}
+.fig{border:1px dashed var(--line);border-radius:6px;padding:10px 12px;font-size:14px;color:var(--sub);white-space:pre-wrap}
+.choices{display:grid;gap:8px;margin:14px 0}
+.ch{display:grid;grid-template-columns:2em minmax(0,1fr);gap:8px;text-align:start;border-color:var(--line);padding:10px 12px;line-height:1.5}
+.ch b{font-weight:700}
+.ch[aria-pressed=true]{border:2px solid var(--ink);background:var(--plane)}
+.ch.right{border:2px solid var(--ok);background:var(--okbg)}
+.ch.wrong{border:2px solid var(--ng);background:var(--ngbg)}
+.verdict{border-radius:6px;padding:12px 14px;font-weight:700;font-size:18px;margin:12px 0}
+.verdict.ok{background:var(--okbg);color:var(--ok)}.verdict.ng{background:var(--ngbg);color:var(--ng)}.verdict.ex{background:var(--plane)}
+.exp p{margin:0 0 10px}
+.mk{font-weight:700}.mk.o{color:var(--ok)}.mk.x{color:var(--ng)}
+.kp{border-left:4px solid var(--acc);padding:4px 0 4px 12px;white-space:pre-wrap;margin:12px 0}
+table{border-collapse:collapse;font-size:14px;margin:6px 0 12px}td{border:1px solid var(--line);padding:4px 8px;vertical-align:top}
+.scroll{overflow-x:auto}
+.navq{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:24px -16px 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.navq button{flex:1}
+.star[aria-pressed=true]{background:var(--acc);color:#111;border-color:#111}
+.res{display:flex;flex-wrap:wrap;gap:6px}
+.res button{min-width:72px;font-size:14px}.res .o{border-color:var(--ok);color:var(--ok)}.res .x{border-color:var(--ng);color:var(--ng)}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:14px;background:var(--bg)}
+.msg{background:var(--plane);border-radius:6px;padding:12px 14px;margin:12px 0}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header><b>麻酔科専門医 過去問</b><button class="ghost" id="homeBtn" hidden>ホーム</button></header>
+<main id="v"><p class="sub">読み込み中…</p></main>
+<script>
+{
+const KEY = "anes-qbank:v1:";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load = (k, d) => { try { const v = localStorage.getItem(KEY + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+
+let Q = [], byId = {}, dataInfo = "", prog = load("progress", {}), bm = load("bookmarks", []), opt = load("options", {rounds: [], secs: [], unanswered: false, shuffle: true, excluded: false, count: "20"});
+let quiz = null, stack = [];
+const v = $("#v"), homeBtn = $("#homeBtn");
+homeBtn.onclick = () => { quiz = null; stack = []; home(); };
+
+/* ---------- data: questions.json beside the page, else imported copy in IndexedDB ---------- */
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open("anes-qbank", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function idbGet(k) { const db = await idb(); return new Promise((res, rej) => { const r = db.transaction("kv").objectStore("kv").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbPut(k, val) { const db = await idb(); return new Promise((res, rej) => { const t = db.transaction("kv", "readwrite"); t.objectStore("kv").put(val, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); }
+
+function normalize(list) {
+  const m = {};
+  for (const q of list) if (q && q.id && q.choices) m[q.id] = q;
+  const order = {A: 1, B: 2, C: 3};
+  return Object.values(m).sort((a, b) => a.round - b.round || (order[a.section] || 9) - (order[b.section] || 9) || a.number - b.number);
+}
+function setData(list, info) { Q = normalize(list); byId = {}; Q.forEach(q => byId[q.id] = q); dataInfo = info; }
+function parseFile(obj) { return Array.isArray(obj) ? obj : (obj && Array.isArray(obj.questions) ? obj.questions : []); }
+
+async function boot() {
+  try {
+    const r = await fetch("questions.json", {cache: "no-cache"});
+    if (r.ok) {
+      const reader = r.body.getReader(); const parts = []; let got = 0;
+      for (;;) { const {done, value} = await reader.read(); if (done) break; parts.push(value); got += value.length; v.innerHTML = `<p class="sub">問題データを読み込み中… ${Math.round(got / 1024)} KB</p>`; }
+      const obj = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+      setData(parseFile(obj), "同梱データ" + (obj.built ? `（${obj.built}作成）` : ""));
+    }
+  } catch (e) {}
+  if (!Q.length) { try { const d = await idbGet("data"); if (d) setData(d.questions, d.info); } catch (e) {} }
+  Q.length ? home() : importView(true);
+}
+
+function importView(first) {
+  homeBtn.hidden = first;
+  v.innerHTML = `<div class="plane"><h1>問題データを読み込む</h1>
+  <p>${first ? "はじめに問題データのファイルを1回だけ選んでください。端末の中に保存され、以後はオフラインでも使えます。" : "新しいファイルを選ぶと、今の問題データと置き換わります。解いた記録とブックマークは残ります。"}</p>
+  <p class="sub">使えるファイル: questions.json、または round59.json〜round64.json（複数まとめて選べます）</p>
+  <input type="file" id="file" accept=".json,application/json" multiple></div><div id="imsg"></div>`;
+  $("#file").onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    try {
+      let all = [];
+      for (const f of files) all = all.concat(parseFile(JSON.parse(await f.text())));
+      const info = files.map(f => f.name).join(", ") + "（" + new Date().toLocaleDateString("ja-JP") + "読み込み）";
+      setData(all, info);
+      if (!Q.length) throw new Error("問題が見つかりません");
+      let stored = true; try { await idbPut("data", {questions: Q, info}); } catch (er) { stored = false; }
+      $("#imsg").innerHTML = `<div class="msg">${Q.length}問を読み込みました。${stored ? "" : "この端末には保存できなかったため、次回また選ぶ必要があります。"}</div><button class="main" id="go">はじめる</button>`;
+      $("#go").onclick = home;
+    } catch (er) { $("#imsg").innerHTML = `<div class="msg">読み込めませんでした（${esc(er.message)}）。ファイルを確かめてください。</div>`; }
+  };
+}
+
+/* ---------- helpers ---------- */
+const scorable = q => !q.excluded_from_scoring && q.answer && q.answer.length;
+const dayStart = (n = 0) => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n).getTime(); };
+const dueIds = () => Q.filter(q => prog[q.id]?.box && prog[q.id].due <= Date.now()).map(q => q.id);
+const wrongIds = () => Q.filter(q => prog[q.id] && prog[q.id].ok === false).map(q => q.id);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const shuffleGroups = ids => { const g = {}, order = []; for (const id of ids) { const k = byId[id]?.case_group || id; if (!g[k]) { g[k] = []; order.push(k); } g[k].push(id); } return shuffle(order).flatMap(k => g[k]); };
+const rounds = () => [...new Set(Q.map(q => q.round))];
+const secsOf = r => [...new Set(Q.filter(q => !r.length || r.includes(q.round)).map(q => q.section))].sort();
+const secName = s => ({A: "A", B: "B", C: "C"}[s] || s);
+
+function record(q, ok) {
+  const p = prog[q.id] || {n: 0, c: 0};
+  p.n++; if (ok) p.c++; p.ok = ok; p.t = Date.now();
+  if (!ok) { p.box = 1; p.due = Date.now(); }
+  else if (p.box) { p.box++; if (p.box > 5) { delete p.box; delete p.due; } else p.due = dayStart({2: 1, 3: 3, 4: 7, 5: 14}[p.box]); }
+  prog[q.id] = p; save("progress", prog);
+}
+
+/* ---------- home ---------- */
+function home() {
+  homeBtn.hidden = true; window.scrollTo(0, 0);
+  const done = Q.filter(q => prog[q.id]).length;
+  const att = Q.reduce((s, q) => s + (prog[q.id]?.n || 0), 0), cor = Q.reduce((s, q) => s + (prog[q.id]?.c || 0), 0);
+  const due = dueIds(), wr = wrongIds();
+  const rs = rounds();
+  opt.rounds = opt.rounds.filter(r => rs.includes(r));
+  v.innerHTML = `<div class="plane">
+    <h1>今日の演習</h1>
+    <div class="figs"><div><strong>${done}</strong>/${Q.length}問 解いた</div><div><strong>${att ? Math.round(cor / att * 100) : "–"}<small>${att ? "%" : ""}</small></strong>正答率</div><div><strong>${due.length}</strong>問 復習待ち</div></div>
+    ${due.length ? `<button class="main" id="rev">復習する（${due.length}問）</button>` : `<button class="main" id="rand">ランダムに20問</button>`}
+    <p class="sub">${due.length ? "間違えた問題が、1日・3日・1週・2週後にまた出ます。" : "間違えた問題は、翌日から間隔をあけて復習に出ます。"}</p>
+  </div>
+  <h2>回と区分を選んで解く</h2>
+  <div class="chips" id="rch">${rs.map(r => `<button class="chip" data-r="${r}" aria-pressed="${opt.rounds.includes(r)}">第${r}回</button>`).join("")}</div>
+  <div class="chips" id="sch" style="margin-top:8px"></div>
+  <label class="opt"><input type="checkbox" id="o-un" ${opt.unanswered ? "checked" : ""}>まだ解いていない問題だけ</label>
+  <label class="opt"><input type="checkbox" id="o-sh" ${opt.shuffle ? "checked" : ""}>順番を混ぜる</label>
+  <label class="opt"><input type="checkbox" id="o-ex" ${opt.excluded ? "checked" : ""}>採点除外の問題も出す</label>
+  <div class="row"><select id="o-n" aria-label="問題数">${["10", "20", "50", "all"].map(n => `<option value="${n}" ${opt.count === n ? "selected" : ""}>${n === "all" ? "全部" : n + "問"}</option>`).join("")}</select><button class="main" id="start" style="flex:1"></button></div>
+  <div class="row"><button class="ghost" id="bm">ブックマーク（${bm.filter(id => byId[id]).length}）</button><button class="ghost" id="wr">前回まちがえた問題（${wr.length}）</button></div>
+  <h2>回ごとの進み具合</h2>
+  <div class="rounds">${rs.map(r => { const qs = Q.filter(q => q.round === r), d = qs.filter(q => prog[q.id]).length, n = qs.reduce((s, q) => s + (prog[q.id]?.n || 0), 0), c = qs.reduce((s, q) => s + (prog[q.id]?.c || 0), 0);
+    return `<div class="r"><span>第${r}回</span><div class="bar"><i style="width:${qs.length ? d / qs.length * 100 : 0}%"></i></div><span class="sub">${d}/${qs.length}・${n ? Math.round(c / n * 100) + "%" : "–"}</span></div>`; }).join("")}</div>
+  <h2>データと記録</h2>
+  <p class="sub">問題データ: ${Q.length}問（${esc(dataInfo)}）</p>
+  <div class="row"><button class="ghost" id="imp">問題データを入れ替える</button><button class="ghost" id="bk">記録の引っ越し</button></div>`;
+  const drawSecs = () => {
+    const ss = secsOf(opt.rounds); opt.secs = opt.secs.filter(s => ss.includes(s));
+    $("#sch").innerHTML = ss.map(s => `<button class="chip" data-s="${s}" aria-pressed="${opt.secs.includes(s)}">${secName(s)}問題</button>`).join("");
+    $("#sch").querySelectorAll("button").forEach(b => b.onclick = () => { const s = b.dataset.s; opt.secs = opt.secs.includes(s) ? opt.secs.filter(x => x !== s) : [...opt.secs, s]; b.setAttribute("aria-pressed", opt.secs.includes(s)); upd(); });
+  };
+  const pool = () => Q.filter(q => (!opt.rounds.length || opt.rounds.includes(q.round)) && (!opt.secs.length || opt.secs.includes(q.section)) && (opt.excluded || scorable(q)) && (!opt.unanswered || !prog[q.id]));
+  const upd = () => { save("options", opt); const n = pool().length, k = opt.count === "all" ? n : Math.min(n, +opt.count); const b = $("#start"); b.textContent = n ? `${k}問はじめる` : "該当なし"; b.disabled = !n; };
+  $("#rch").querySelectorAll("button").forEach(b => b.onclick = () => { const r = +b.dataset.r; opt.rounds = opt.rounds.includes(r) ? opt.rounds.filter(x => x !== r) : [...opt.rounds, r]; b.setAttribute("aria-pressed", opt.rounds.includes(r)); drawSecs(); upd(); });
+  $("#o-un").onchange = e => { opt.unanswered = e.target.checked; upd(); };
+  $("#o-sh").onchange = e => { opt.shuffle = e.target.checked; upd(); };
+  $("#o-ex").onchange = e => { opt.excluded = e.target.checked; upd(); };
+  $("#o-n").onchange = e => { opt.count = e.target.value; upd(); };
+  $("#start").onclick = () => { let ids = pool().map(q => q.id); if (opt.shuffle) ids = shuffleGroups(ids); if (opt.count !== "all") ids = ids.slice(0, +opt.count); start(ids, "演習"); };
+  if (due.length) $("#rev").onclick = () => start(shuffleGroups(due), "復習");
+  else $("#rand").onclick = () => start(shuffle(Q.filter(scorable).map(q => q.id)).slice(0, 20), "ランダム");
+  $("#bm").onclick = () => { const ids = bm.filter(id => byId[id]); if (ids.length) start(ids, "ブックマーク"); };
+  $("#wr").onclick = () => { if (wr.length) start(wr, "まちがえた問題"); };
+  $("#imp").onclick = () => importView(false);
+  $("#bk").onclick = backup;
+  drawSecs(); upd();
+}
+
+/* ---------- quiz ---------- */
+function start(ids, name) { quiz = {ids, i: 0, name, sel: {}, res: {}}; show(); }
+
+function fmtExp(t) {
+  const out = []; let tbl = [];
+  const flush = () => { if (tbl.length) { out.push(`<div class="scroll"><table>${tbl.map(r => `<tr>${r.map(c => `<td>${esc(c.trim())}</td>`).join("")}</tr>`).join("")}</table></div>`); tbl = []; } };
+  for (const line of String(t || "").split("\n")) {
+    if (line.includes("｜")) { tbl.push(line.split("｜")); continue; }
+    flush(); if (!line.trim()) continue;
+    const m = line.match(/^([○〇×✕✖△？?])\s*([A-Ea-e])?/);
+    if (m) { const cls = /[○〇]/.test(m[1]) ? "o" : /[×✕✖]/.test(m[1]) ? "x" : ""; out.push(`<p><span class="mk ${cls}">${esc(m[0])}</span>${esc(line.slice(m[0].length))}</p>`); }
+    else out.push(`<p>${esc(line)}</p>`);
+  }
+  flush(); return out.join("");
+}
+
+function show() {
+  homeBtn.hidden = false; window.scrollTo(0, 0);
+  const id = quiz.ids[quiz.i], q = byId[id];
+  if (!q) { quiz.i++; return quiz.i < quiz.ids.length ? show() : summary(); }
+  const sel = quiz.sel[id] || [], r = quiz.res[id], answered = r !== undefined, keys = Object.keys(q.choices || {});
+  const marked = bm.includes(id), ex = !scorable(q);
+  const cls = k => !answered ? "" : q.answer.includes(k) ? "right" : sel.includes(k) ? "wrong" : "";
+  v.innerHTML = `<div class="qhead"><span class="sub">${esc(quiz.name)} ${quiz.i + 1} / ${quiz.ids.length}</span><span class="sp"></span><button class="star ghost" id="star" aria-pressed="${marked}">${marked ? "★ 保存済み" : "☆ 保存"}</button></div>
+  <div class="bar"><i style="width:${(quiz.i + 1) / quiz.ids.length * 100}%"></i></div>
+  <div class="qhead"><span class="id">${esc(q.id)}</span><span class="sub">第${q.round}回（${q.exam_year}年）</span></div>
+  <div class="topic">${esc(q.topic)}</div>
+  ${q.case_text ? `<details class="case" open><summary>症例（${esc(q.case_group || "")}）</summary>${esc(q.case_text)}</details>` : ""}
+  <div class="stem">${esc(q.stem)}</div>
+  ${q.figure ? `<div class="fig">図・写真: ${esc(q.figure)}</div>` : ""}
+  ${ex ? `<div class="verdict ex">この問題は採点から除外されています。解いても記録に入りません。</div>` : ""}
+  <div class="choices">${keys.map(k => `<button class="ch ${cls(k)}" data-k="${k}" aria-pressed="${sel.includes(k)}" ${answered ? "disabled style='opacity:1'" : ""}><b>${k}</b><span>${esc(q.choices[k])}</span></button>`).join("")}</div>
+  ${answered ? `${ex ? "" : `<div class="verdict ${r ? "ok" : "ng"}">${r ? "正解" : "不正解"}　正答 ${esc(q.answer.join(", "))}</div>`}
+    <h2>解説</h2><div class="exp">${fmtExp(q.explanation)}</div>
+    ${q.key_points && q.key_points !== "各解説参照" ? `<h2>要点チェック</h2><div class="kp">${esc(q.key_points)}</div>` : ""}
+    ${q.related?.length ? `<h2>関連過去問題</h2><div class="res">${q.related.map(x => byId[x] ? `<button class="ghost" data-rel="${esc(x)}">${esc(x)}</button>` : `<span class="sub" style="padding:8px 4px">${esc(x)}</span>`).join("")}</div>` : ""}`
+  : `<button class="main" id="sub" ${sel.length || ex ? "" : "disabled"}>${ex ? "解説を見る" : "解答する"}</button>`}
+  <div class="navq"><button class="ghost" id="prev" ${quiz.i ? "" : "disabled"}>前へ</button><button class="${answered ? "main" : "ghost"}" id="next">${quiz.i + 1 < quiz.ids.length ? "次へ" : "結果を見る"}</button></div>`;
+  v.querySelectorAll(".ch").forEach(b => b.onclick = () => { const k = b.dataset.k; let s = quiz.sel[id] || []; s = s.includes(k) ? s.filter(x => x !== k) : [...s, k].sort(); quiz.sel[id] = s; b.setAttribute("aria-pressed", s.includes(k)); $("#sub").disabled = !s.length && !ex; });
+  if (!answered) $("#sub").onclick = () => { const s = quiz.sel[id] || []; const ok = !ex && s.length === q.answer.length && q.answer.every(a => s.includes(a)); quiz.res[id] = ex ? null : ok; if (!ex) record(q, ok); show(); };
+  $("#star").onclick = () => { bm = bm.includes(id) ? bm.filter(x => x !== id) : [...bm, id]; save("bookmarks", bm); show(); };
+  $("#prev").onclick = () => { quiz.i--; show(); };
+  $("#next").onclick = () => { if (quiz.i + 1 < quiz.ids.length) { quiz.i++; show(); } else summary(); };
+  v.querySelectorAll("[data-rel]").forEach(b => b.onclick = () => { stack.push(quiz); start([b.dataset.rel], "関連問題"); });
+}
+
+function summary() {
+  window.scrollTo(0, 0);
+  const ids = quiz.ids.filter(id => byId[id]), done = ids.filter(id => quiz.res[id] !== undefined && quiz.res[id] !== null), ok = done.filter(id => quiz.res[id]);
+  const back = stack.length;
+  v.innerHTML = `<div class="plane"><h1>${ok.length} / ${done.length} 正解</h1><p class="sub">${esc(quiz.name)}・${ids.length}問中 ${done.length}問に解答</p>
+  ${back ? `<button class="main" id="back">元の問題に戻る</button>` : (done.length > ok.length ? `<button class="main" id="again">まちがえた${done.length - ok.length}問を解き直す</button>` : `<button class="main" id="home2">ホームへ</button>`)}</div>
+  <h2>問題ごとの結果</h2><div class="res">${ids.map((id, i) => { const r = quiz.res[id]; return `<button class="ghost ${r === true ? "o" : r === false ? "x" : ""}" data-i="${i}">${r === true ? "○" : r === false ? "×" : "－"} ${esc(id)}</button>`; }).join("")}</div>`;
+  v.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { quiz.i = +b.dataset.i; show(); });
+  if (back) $("#back").onclick = () => { quiz = stack.pop(); show(); };
+  else if ($("#again")) $("#again").onclick = () => start(done.filter(id => !quiz.res[id]), "解き直し");
+  else $("#home2").onclick = home;
+}
+
+/* ---------- moving progress between devices / versions ---------- */
+function backup() {
+  homeBtn.hidden = false; window.scrollTo(0, 0);
+  const text = JSON.stringify({progress: prog, bookmarks: bm});
+  v.innerHTML = `<h1 style="margin-top:20px">記録の引っ越し</h1>
+  <p>解いた記録とブックマークを、別の端末や新しい版に移せます。問題データは含みません。</p>
+  <h2>1. 今の記録をコピー</h2><textarea id="out" readonly>${esc(text)}</textarea><button class="ghost" id="copy">コピー</button> <span class="sub" id="cmsg"></span>
+  <h2>2. 移した先で貼り付け</h2><textarea id="in" placeholder="ここに貼り付け"></textarea><button class="main" id="merge">記録を取り込む</button><div id="mmsg"></div>
+  <h2>記録を消す</h2><button class="ghost" id="reset">すべての記録とブックマークを消す</button><div id="rmsg"></div>`;
+  $("#copy").onclick = () => navigator.clipboard.writeText(text).then(() => $("#cmsg").textContent = "コピーしました", () => { $("#out").select(); $("#cmsg").textContent = "選択しました。長押しでコピーしてください"; });
+  $("#merge").onclick = () => { try { const d = JSON.parse($("#in").value); for (const [k, p] of Object.entries(d.progress || {})) if (!prog[k] || (p.t || 0) > (prog[k].t || 0)) prog[k] = p; bm = [...new Set([...bm, ...(d.bookmarks || [])])]; save("progress", prog); save("bookmarks", bm); $("#mmsg").innerHTML = `<div class="msg">取り込みました。</div>`; } catch (e) { $("#mmsg").innerHTML = `<div class="msg">読み取れませんでした。コピーした文字をそのまま貼り付けてください。</div>`; } };
+  let armed = false;
+  $("#reset").onclick = () => { if (!armed) { armed = true; $("#rmsg").innerHTML = `<div class="msg">もう一度押すと消えます。元に戻せません。</div>`; return; } prog = {}; bm = []; save("progress", prog); save("bookmarks", bm); home(); };
+}
+
+try { if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
+boot();
+}
+</script>
+</body>
+</html>
